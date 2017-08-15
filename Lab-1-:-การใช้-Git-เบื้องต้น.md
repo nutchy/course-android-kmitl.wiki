@@ -9,6 +9,18 @@
 
 ## Basic Git Command
 ```
-git clone URL     // Clone Repo จาก Github มาไว้ที่ Local 
+git clone URL     // Clone Repo จาก Github มาไว้ที่ Local
+git status        // เช็คสถานะใน repository ว่าใน Local 
+git add .         // เพิ่มทุกไฟล์ที่มีการแก้ไข/เปลี่ยนแปลง
+git commit -m "Your Message" // เป็นการสร้าง Snapshot เพื่อบันทึกการเปลี่ยนแปลงต่างๆ
+git push origin master // Push ไฟล์ขึ้น Server
 ```
+
+
+***
+PS: Git Command >> https://devahoy.com/posts/git-cheat-sheet/
+Introduction to Git >> https://devahoy.com/posts/introduction-to-git-and-github/
+
+
+
 
