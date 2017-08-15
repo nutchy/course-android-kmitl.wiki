@@ -18,7 +18,7 @@ git push origin master // Push ไฟล์ขึ้น Server
 
 
 ***
-PS: Git Command >> https://devahoy.com/posts/git-cheat-sheet/
+PS: Git Command >> https://devahoy.com/posts/git-cheat-sheet/ <br>
 Introduction to Git >> https://devahoy.com/posts/introduction-to-git-and-github/
 
 
