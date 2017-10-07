@@ -198,6 +198,7 @@ private void displayImages(UserProfile userProfile){
                 .into(imageView);
     }
 ```
+- เรียกใช้ Method ใน ```onResponse()```
 ``` java
 private void getUserProfile(String userName){
         ...
@@ -232,9 +233,66 @@ private void getUserProfile(String userName){
 - ItemView เป็นวิวย่อยที่แสดงแต่ละอัน
 - Adapter เป็นตัวจัดการวิว
 
-เปิดไฟล์ Build.gradle (App)
-- เพิ่ม Dependencies
+***
+
+- เพิ่ม Dependencies Build.gradle (App)
 ```
 compile 'com.android.support:recyclerview-v7:26.1.0'
 ```
+- เพิ่มส่วนของ RecyclerView ที่จะใช้แสดงในไฟล์ activity_main.xml
+``` xml
+<android.support.v7.widget.RecyclerView
+     android:id="@+id/list"
+     android:layout_width="match_parent"
+     android:layout_height="0dp"
+     android:layout_marginTop="8dp"
+     android:layout_weight="1" /> 
+```
+- สร้าง PostAdapter สำหรับดึงข้อมูลมายัดลง ItemView แต่ละอัน
+```java
+class Holder extends RecyclerView.ViewHolder{
+    public ImageView image;
+    // สร้างโครงไว้รอเอา Image มาใส่
+    public Holder(View itemView) {
+        super(itemView);
+        image = (ImageView) itemView.findViewById(R.id.imageView);
+    }
+}
 
+
+public class PostAdapter extends RecyclerView.Adapter<Holder> {
+    String[] data = {
+            "http://api.learn2crack.com/android/images/donut.png",
+            "http://api.learn2crack.com/android/images/eclair.png",
+            "http://api.learn2crack.com/android/images/ginger.png",
+            "http://api.learn2crack.com/android/images/froyo.png"
+    };
+
+    private Context context;
+
+    // ส่ง Context มาจาก MainActivity.java
+    public PostAdapter(Context context) {
+        this.context = context;
+    }
+
+    @Override
+    public Holder onCreateViewHolder(ViewGroup parent, int viewType) {
+        LayoutInflater inflater = LayoutInflater.from(parent.getContext());
+        View itemView = inflater.inflate(R.layout.item, null, false);
+        Holder holder = new Holder(itemView);
+        return holder;
+    }
+
+    @Override
+    public void onBindViewHolder(Holder holder, int position) {
+        ImageView image = holder.image;
+        Glide.with(context).load(data[position]).into(image);
+    }
+
+    // บอกว่ามี Items ทั้งหมดกี่อัน
+    @Override
+    public int getItemCount() {
+        return data.length;
+    }
+}
+```
