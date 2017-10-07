@@ -1,6 +1,10 @@
 ## Android Network Library
 ตัว Lib มีหลายอันให้เลือกใช้ แต่ Retrofit + OKHttp ออกแบบมาเพื่อการทำ RESTFul APi โดยเฉพาะ
 
+Link สำหรับคนที่ไม่ค่อยเข้าใจเรื่อง Recycler 
+- [RecyclerView สิ่งใหม่ที่กูเกิ้ลหวังว่าจะทำให้แอพฯแอนดรอยด์ดีขึ้น](https://nuuneoi.com/blog/blog.php?read_id=758)
+- [ว่าด้วยเรื่อง Recycler View กับการใช้งานจริงในแบบฉบับเจ้าของบล็อก ตอนที่ 1](http://www.akexorcist.com/2016/10/recycler-view-in-action-part-1.html)
+
 ## JSON
 * JSON Array
 * JSON Object
