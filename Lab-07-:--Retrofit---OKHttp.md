@@ -31,7 +31,7 @@ public interface LazyInstagramApi {
     String BASE_URL = "https://us-central1-retrofit-course.cloudfunctions.net";
 
     @GET("/getProfile") // Call API via HTTP GET
-    Call<UserProfile> getProfile(@Query("user") String userName);
+    Call<String> getProfile(@Query("user") String userName);
 }
 ```
 - 3.2 สร้าง Method ใน MainActivity สำหรับสร้างการเชื่อมต่อ
@@ -42,7 +42,7 @@ private void getUserProfile(String userName){
                 .Builder()
                 .baseUrl(LazyInstagramApi.BASE_URL)
                 .client(client)
-                .addConverterFactory(GsonConverterFactory.create())
+                .addConverterFactory(ScalarsConverterFactory.create())
                 .build();
 
         // Connect Api if success >> onResponse , else >> onFailure
@@ -67,7 +67,7 @@ private void getUserProfile(String userName){
 
 ```
 
-หลังจากนั้นให้ทำการเรียกฟังก์ชันที่สร้างไว้ข้างตนมาใช้งาน โดยในที่นี้จะเรียกผ่าน Method ``` onCreate() ```
+- 3.3 เรียกฟังก์ชันที่สร้างไว้ข้างตนมาใช้งาน โดยในที่นี้จะเรียกผ่าน Method ``` onCreate() ```
 ``` java
 @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -75,6 +75,96 @@ private void getUserProfile(String userName){
         setContentView(R.layout.activity_main);
         getUserProfile("android");
     }
+```
+การเขียนแอปแอนดรอยด์ปัจจุบันใช้ Object-Oriented Concept กล่าวคือมีการสร้าง Model ทิ้งไวเพื่อเอาไว้สร้าง Object แล้วเรียก Attribute มาใช้งาน ณ ตอนนี้เราเรียก API แบบ JSON การที่จะ Mapping สิ่งที่ได้จากเรียก API มายัง Model ที่สร้างไว้นั้นไม่ใช่เรื่องยาก เพราะ Retrofit ทำให้เลยตอนเราสร้าง Retrofit แล้วเรียกใช้ Method ``` addConverterFactory(GsonConverterFactory.create()) ```
+
+### ข้อสำคัญที่ควรทราบ
+เนื่องจาก Key ที่ได้ใน JSON ต้องนำมา Mapping เข้ากับ Model ที่สร้างไว้ ฉะนั้น! เราจึงต้องประกาศชื่อและประเภทของ Attribute ให้ตรงตามค่าที่ได้ใน JSON
+
+
+- สร้าง Model UserProfile เพื่อใช้เก็บข้อมูลต่างๆของ User
+``` java
+public class UserProfile {
+    private String user;
+    private String bio;
+    private String urlProfile;
+    private int follower;
+    private int following;
+    private boolean isFollow;
+    private int post;
+
+    // Generate Setter/Getter ด้วยนะ
+}
+
+```
+- แก้ Return type ที่ได้ใน Interface และ MainActivity
+``` java
+public interface LazyInstagramApi {
+    // Host
+    String BASE_URL = "https://us-central1-retrofit-course.cloudfunctions.net";
+
+    @GET("/getProfile") // Call API via HTTP GET
+//    Call<String> getProfile(@Query("user") String userName);
+    Call<UserProfile> getProfile(@Query("user") String userName);
+}
+```
+``` java
+public class MainActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        getUserProfile("android");
+
+        PostAdapter postAdapter = new PostAdapter(this);
+        RecyclerView recyclerView = (RecyclerView) findViewById(R.id.list);
+        recyclerView.setLayoutManager(new GridLayoutManager(this, 3));
+        recyclerView.setAdapter(postAdapter);
+    }
+
+    private void getUserProfile(String userName){
+        OkHttpClient client = new OkHttpClient.Builder().build();
+        Retrofit retrofit = new Retrofit
+                .Builder()
+                .baseUrl(LazyInstagramApi.BASE_URL)
+                .client(client)
+                .addConverterFactory(GsonConverterFactory.create())
+                .build();
+
+        // Connect Api if success >> onResponse , else >> onFailure
+        LazyInstagramApi lazyInstagramApi = retrofit.create(LazyInstagramApi.class);
+        Call<UserProfile> call = lazyInstagramApi.getProfile(userName);
+        call.enqueue(new Callback<UserProfile>() {
+            @Override
+            public void onResponse(Call<UserProfile> call, Response<UserProfile> response) {
+                if (response.isSuccessful()){
+                    // response 200
+                    UserProfile userProfile = response.body();
+                    display(userProfile);
+                }
+            }
+
+            @Override
+            public void onFailure(Call<UserProfile> call, Throwable t) {
+
+            }
+        });
+    }
+    private void display(UserProfile userProfile){
+        TextView textUser = (TextView) findViewById(R.id.textView);
+        textUser.setText("@"+userProfile.getUser());
+        TextView textPost = (TextView)  findViewById(R.id.textView2);
+        textPost.setText("Post\n"+userProfile.getPost());
+        TextView textFollower =  (TextView) findViewById(R.id.textView3);
+        textFollower.setText("Follower\n"+userProfile.getFollower());
+        TextView textFollwing = (TextView)  findViewById(R.id.textView4);
+        textFollwing.setText("Following\n"+userProfile.getFollowing());
+        TextView textBio = (TextView)  findViewById(R.id.textView8);
+        textBio.setText(userProfile.getBio());
+    }
+
+}
 ```
 
 
