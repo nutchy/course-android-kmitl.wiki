@@ -275,6 +275,7 @@ public class PostAdapter extends RecyclerView.Adapter<Holder> {
         this.context = context;
     }
 
+    // เอา itemView ใส่ลง Holder (ยังไม่ได้โหลดรูปลงนะ)
     @Override
     public Holder onCreateViewHolder(ViewGroup parent, int viewType) {
         LayoutInflater inflater = LayoutInflater.from(parent.getContext());
@@ -283,6 +284,7 @@ public class PostAdapter extends RecyclerView.Adapter<Holder> {
         return holder;
     }
 
+    // เอารูปลง Holder
     @Override
     public void onBindViewHolder(Holder holder, int position) {
         ImageView image = holder.image;
@@ -295,4 +297,28 @@ public class PostAdapter extends RecyclerView.Adapter<Holder> {
         return data.length;
     }
 }
+```
+- MainActivity.java
+``` java
+@Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        getUserProfile("android");
+
+        PostAdapter postAdapter = new PostAdapter(this);
+        RecyclerView recyclerView = (RecyclerView) findViewById(R.id.list);
+        recyclerView.setLayoutManager(new GridLayoutManager(this, 3));
+        recyclerView.setAdapter(postAdapter);
+    }
+```
+- item.xml
+``` xml
+<ImageView
+        android:id="@+id/imageView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_margin="1dp"
+        android:background="#eff0f1"
+        android:scaleType="centerCrop" />
 ```
