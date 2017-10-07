@@ -47,16 +47,14 @@ private void getUserProfile(String userName){
 
         // Connect Api if success >> onResponse , else >> onFailure
         LazyInstagramApi lazyInstagramApi = retrofit.create(LazyInstagramApi.class);
-        Call<UserProfile> call = lazyInstagramApi.getProfile(userName);
-        call.enqueue(new Callback<UserProfile>() {
+        Call<String> call = lazyInstagramApi.getProfile(userName);
+        call.enqueue(new Callback<String>() {
             @Override
-            public void onResponse(Call<UserProfile> call, Response<UserProfile> response) {
-                if (response.isSuccessful()){
-                    // response 200
-                    UserProfile userProfile = response.body();
-                    display(userProfile);
-                    displayImages(userProfile);
-
+            public void onResponse(Call<String> call, Response<String> response) {
+                if (response.isSuccessful()) {
+                    String result = response.body();
+                    TextView textName = (TextView) findViewById(R.id.textUser);
+                    textName.setText(result);
                 }
             }
 
@@ -69,21 +67,18 @@ private void getUserProfile(String userName){
 
 ```
 
-ในส่วนของการ Set ชื่อ/รูปภาพ ของแยกเป็นอีก Method นึง (Code เผา id ของ TextView ก็จะลวกๆหน่อย)
+หลังจากนั้นให้ทำการเรียกฟังก์ชันที่สร้างไว้ข้างตนมาใช้งาน โดยในที่นี้จะเรียกผ่าน Method ``` onCreate() ```
 ``` java
-private void display(UserProfile userProfile){
-        TextView textUser = (TextView) findViewById(R.id.textView);
-        textUser.setText("@"+userProfile.getUser());
-        TextView textPost = (TextView)  findViewById(R.id.textView2);
-        textPost.setText("Post\n"+userProfile.getPost());
-        TextView textFollower =  (TextView) findViewById(R.id.textView3);
-        textFollower.setText("Follower\n"+userProfile.getFollower());
-        TextView textFollwing = (TextView)  findViewById(R.id.textView4);
-        textFollwing.setText("Following\n"+userProfile.getFollowing());
-        TextView textBio = (TextView)  findViewById(R.id.textView8);
-        textBio.setText(userProfile.getBio());
+@Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        getUserProfile("android");
     }
 ```
+
+
+
 การดึงรูปเป็นเรื่องที่หมูมากๆ โดยเพิ่ม Library
 
 ## RecyclerView
