@@ -1,4 +1,4 @@
-# Android Network Library
+## Android Network Library
 ตัว Lib มีหลายอันให้เลือกใช้ แต่ Retrofit + OKHttp ออกแบบมาเพื่อการทำ RESTFul APi โดยเฉพาะ
 
 # JSON
@@ -7,7 +7,7 @@
 * JSON Array + Object
 
 
-# Connect API
+## Connect API
 
 1. Add this code to AndroidManifest.xml
 ``` xml
