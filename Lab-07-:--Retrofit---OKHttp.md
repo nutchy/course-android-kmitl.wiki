@@ -169,7 +169,62 @@ public class MainActivity extends AppCompatActivity {
 
 
 
-การดึงรูปเป็นเรื่องที่หมูมากๆ โดยเพิ่ม Library
+- ปัจจุบันสามารถโหลดได้โดยตรงจากทาง Google โดยการเพิ่มโค๊ดนี้ลงใน build.gradle (Project)
+```
+allprojects {
+     repositories {
+     jcenter()
+     mavenCentral()
+     maven { url 'https://maven.google.com' }
+}
+```
+## Glide 
+- Glide เป็น Library ที่ช่วยให้การดึงรูปสามารถทำได้ง่ายขึ้นกว่าเมื่อก่อนมาก
+- เพิ่มโค๊ดนี้ลงใน build.gradle (App) >> dependencies { .. }
+```
+dependencies {
+    ...
+    compile 'com.github.bumptech.glide:glide:4.1.1' // Manage everythings about Picture
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.1.1'
+    ...
+}
+```
+- สร้าง Method ใน MainActivity เพื่อเรียกรูปภาพมาแสดง
+``` java
+private void displayImages(UserProfile userProfile){
+        ImageView imageView = (ImageView) findViewById(R.id.imageView);
+        Glide.with(MainActivity.this)
+                .load(userProfile.getUrlProfile())
+                .into(imageView);
+    }
+```
+``` java
+private void getUserProfile(String userName){
+        ...
+        ...
+        // Connect Api if success >> onResponse , else >> onFailure
+        LazyInstagramApi lazyInstagramApi = retrofit.create(LazyInstagramApi.class);
+        Call<UserProfile> call = lazyInstagramApi.getProfile(userName);
+        call.enqueue(new Callback<UserProfile>() {
+            @Override
+            public void onResponse(Call<UserProfile> call, Response<UserProfile> response) {
+                if (response.isSuccessful()){
+                    // response 200
+                    UserProfile userProfile = response.body();
+                    display(userProfile);
+                    displayImages(userProfile);
+
+                }
+            }
+
+            @Override
+            public void onFailure(Call<UserProfile> call, Throwable t) {
+
+            }
+        });
+    }
+```
+
 
 ## RecyclerView
 ประกอบด้วย
