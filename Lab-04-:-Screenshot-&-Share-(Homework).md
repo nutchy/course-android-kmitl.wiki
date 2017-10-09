@@ -1,6 +1,4 @@
 
-## Ref 
-
 - [How to take a screenshot of current Activity & Share it.](https://stackoverflow.com/questions/30196965/how-to-take-a-screenshot-of-current-activity-and-then-share-it)
 - [How to share access to file with fileprovider](https://inthecheesefactory.com/blog/how-to-share-access-to-file-with-fileprovider-on-android-nougat/th)
 - [Take Screenshot in android](https://stackoverflow.com/questions/2661536/how-to-programmatically-take-a-screenshot-in-android)
