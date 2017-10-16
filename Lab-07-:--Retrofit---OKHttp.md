@@ -3,6 +3,9 @@
 
 ***
 
+#Homework Link
+[Medium](https://blog.nutchy.me/lazyinstagram-89373c1ea614)
+
 
 Link สำหรับคนที่ไม่ค่อยเข้าใจเรื่อง Recycler 
 - [RecyclerView สิ่งใหม่ที่กูเกิ้ลหวังว่าจะทำให้แอพฯแอนดรอยด์ดีขึ้น](https://nuuneoi.com/blog/blog.php?read_id=758)
